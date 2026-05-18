@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magd Net - تسجيل الدخول</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold:#C9960C; --gold-l:#E8B84B; --gold-d:#8B6914; --gold-s:#F5D876;
+    --cream:#FDF6E3; --text-dk:#2C1F05; --text-md:#6B4F1A; --text-lt:#A07830;
+    --white:#FFF; --sh:rgba(139,105,20,0.15); --green:#22C55E;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:'Tajawal',sans-serif; background:var(--cream);
+    min-height:100vh; display:flex; flex-direction:column; align-items:center;
+  }
+  body::after{
+    content:''; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M28 0L56 28L28 56L0 28Z' fill='none' stroke='%23C9960C' stroke-opacity='.055' stroke-width='1'/%3E%3C/svg%3E");
+  }
+  .wrap{width:100%;max-width:430px;min-height:100vh;display:flex;flex-direction:column;position:relative;z-index:1;}
+
+  /* HEADER */
+  .hdr{
+    background:linear-gradient(160deg,#1A0F00 0%,#2D1E00 50%,#1A0F00 100%);
+    padding:14px 18px 24px; position:relative; overflow:hidden;
+  }
+  .hdr::before{content:'';position:absolute;top:-80px;right:-80px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(201,150,12,.18) 0%,transparent 65%);}
+  .hdr::after{content:'';position:absolute;bottom:-50px;left:-50px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(201,150,12,.1) 0%,transparent 65%);}
+
+  /* Ticker */
+  .tick-out{
+    background:rgba(201,150,12,.11); border:1px solid rgba(201,150,12,.22);
+    border-radius:20px; padding:6px 14px; margin-bottom:15px;
+    overflow:hidden; position:relative; z-index:2;
+  }
+  .tick-in{
+    display:flex; align-items:center; gap:10px; white-space:nowrap;
+    animation:ticker 24s linear infinite;
+  }
+  .tdot{width:5px;height:5px;border-radius:50%;background:var(--gold);flex-shrink:0;}
+  .ttxt{color:var(--gold-l);font-size:12px;font-weight:500;}
+  @keyframes ticker{0%{transform:translateX(-40%);}100%{transform:translateX(60%);}}
+
+  /* Header row */
+  .hrow{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:2;}
+
+  /* Logo */
+  .logo{display:flex;align-items:center;gap:12px;}
+  .logo-badge{
+    width:52px;height:52px;
+    background:linear-gradient(145deg,var(--gold-s) 0%,var(--gold) 45%,var(--gold-d) 100%);
+    border-radius:13px;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 18px rgba(201,150,12,.45),inset 0 1px 0 rgba(255,255,255,.25);
+    position:relative;overflow:hidden;
+  }
+  .logo-badge::after{
+    content:'';position:absolute;top:0;left:-120%;width:60%;height:100%;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);
+    animation:sheen 3.5s ease infinite;
+  }
+  @keyframes sheen{0%{left:-120%;}50%{left:150%;}100%{left:150%;}}
+  .logo-en{
+    font-size:21px;font-weight:900;letter-spacing:2px;
+    background:linear-gradient(130deg,var(--gold-l),var(--gold-s),var(--gold-l));
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  }
+  .logo-ar{font-size:11px;color:rgba(201,150,12,.65);font-weight:400;}
+
+  /* Date */
+  .date-blk{text-align:center;color:rgba(201,150,12,.8);}
+  .d-day{font-size:11px;font-weight:500;}
+  .d-num{font-size:30px;font-weight:900;color:var(--gold-l);line-height:1;}
+  .d-mon{font-size:11px;}
+
+  /* Greeting */
+  .greet{
+    display:flex;align-items:center;gap:8px;
+    margin-top:14px;position:relative;z-index:2;
+  }
+  .greet-ic{
+    width:26px;height:26px;border-radius:8px;
+    background:rgba(201,150,12,.18);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .greet-tx{font-size:13px;font-weight:500;color:rgba(255,255,255,.88);}
+
+  /* STATUS BAR */
+  .sbar{
+    background:var(--white);margin:14px 14px 0;border-radius:14px;
+    padding:10px 16px;display:flex;align-items:center;justify-content:space-between;
+    box-shadow:0 2px 10px var(--sh);border:1px solid rgba(201,150,12,.09);
+  }
+  .sb-time{font-size:13px;font-weight:700;color:var(--text-dk);}
+  .sb-st{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--gold);}
+  .ldot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(34,197,94,.18);animation:lp 2s infinite;}
+  @keyframes lp{0%,100%{box-shadow:0 0 0 3px rgba(34,197,94,.18);}50%{box-shadow:0 0 0 6px rgba(34,197,94,.08);}}
+  .sb-wf{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--text-md);}
+
+  /* CARD */
+  .card{
+    background:var(--white);margin:12px 14px 0;border-radius:20px;
+    padding:22px 18px;box-shadow:0 4px 22px var(--sh);border:1px solid rgba(201,150,12,.09);
+    animation:sup .45s ease;
+  }
+  @keyframes sup{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+
+  .chead{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;}
+  .ctitle{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:800;color:var(--text-dk);}
+  .tic{
+    width:30px;height:30px;border-radius:9px;
+    background:linear-gradient(135deg,var(--gold),var(--gold-l));
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 3px 10px rgba(201,150,12,.3);flex-shrink:0;
+  }
+  .csub{font-size:12px;color:var(--text-lt);}
+
+  /* Fields */
+  .fld{margin-bottom:13px;}
+  .fi{
+    background:var(--cream);border:1.5px solid rgba(201,150,12,.18);border-radius:13px;
+    display:flex;align-items:center;padding:0 14px;height:52px;
+    transition:border-color .25s,box-shadow .25s,background .25s;
+  }
+  .fi:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,150,12,.11);background:#FFFDF8;}
+  .fic{margin-left:10px;flex-shrink:0;display:flex;align-items:center;}
+  .fi input{
+    flex:1;background:none;border:none;outline:none;
+    font-family:'Tajawal',sans-serif;font-size:14px;color:var(--text-dk);
+    text-align:right;direction:rtl;
+  }
+  .fi input::placeholder{color:var(--text-lt);font-weight:400;}
+  .eyebtn{background:none;border:none;cursor:pointer;display:flex;align-items:center;padding:4px;color:var(--text-lt);transition:color .2s;}
+  .eyebtn:hover{color:var(--gold);}
+
+  /* Btn row */
+  .brow{display:flex;gap:10px;margin-top:4px;}
+  .bsave{
+    width:56px;height:52px;flex-shrink:0;background:var(--cream);
+    border:1.5px solid rgba(201,150,12,.2);border-radius:13px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    cursor:pointer;gap:3px;transition:background .2s,border-color .2s;
+  }
+  .bsave:hover{background:rgba(201,150,12,.08);border-color:var(--gold);}
+  .bsave-lbl{font-size:10px;color:var(--text-lt);font-family:'Tajawal',sans-serif;font-weight:600;}
+  .blogin{
+    flex:1;height:52px;
+    background:linear-gradient(135deg,var(--gold-d) 0%,var(--gold) 45%,var(--gold-l) 100%);
+    border:none;border-radius:13px;color:white;font-family:'Tajawal',sans-serif;
+    font-size:16px;font-weight:800;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    box-shadow:0 4px 18px rgba(201,150,12,.32);transition:transform .2s;
+    position:relative;overflow:hidden;letter-spacing:.5px;
+  }
+  .blogin::before{
+    content:'';position:absolute;top:0;left:-100%;width:55%;height:100%;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent);
+    transition:left .4s;
+  }
+  .blogin:hover::before{left:150%;}
+  .blogin:active{transform:scale(.98);}
+
+  .secrow{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:13px;font-size:12px;color:var(--text-lt);}
+  .errmsg{display:none;background:rgba(220,38,38,.07);border:1px solid rgba(220,38,38,.18);border-radius:10px;padding:10px 14px;margin-top:10px;color:#DC2626;font-size:13px;font-weight:500;text-align:center;}
+
+  /* SUPPORT */
+  .sup-card{
+    background:var(--white);margin:12px 14px 0;border-radius:20px;
+    padding:18px;box-shadow:0 4px 22px var(--sh);border:1px solid rgba(201,150,12,.09);
+    animation:sup .55s ease;
+  }
+  .suphead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;}
+  .supic{
+    width:50px;height:50px;flex-shrink:0;
+    background:linear-gradient(135deg,var(--gold),var(--gold-l));
+    border-radius:14px;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 12px rgba(201,150,12,.28);
+  }
+  .suptitle{font-size:15px;font-weight:800;color:var(--text-dk);margin-bottom:5px;}
+  .supbody{font-size:12px;color:var(--text-lt);line-height:1.65;}
+
+  .prow{
+    display:flex;align-items:center;justify-content:space-between;
+    background:var(--cream);border-radius:12px;padding:10px 14px;margin-top:14px;
+    border:1px solid rgba(201,150,12,.1);
+  }
+  .pnum{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:800;color:var(--text-dk);direction:ltr;}
+  .bcall{
+    background:linear-gradient(135deg,var(--gold),var(--gold-l));
+    border:none;border-radius:10px;padding:8px 16px;color:white;
+    font-family:'Tajawal',sans-serif;font-size:13px;font-weight:700;
+    cursor:pointer;display:flex;align-items:center;gap:6px;
+    box-shadow:0 3px 10px rgba(201,150,12,.28);transition:transform .2s;text-decoration:none;
+  }
+  .bcall:active{transform:scale(.96);}
+
+  /* Footer */
+  .foot{text-align:center;padding:12px;color:var(--text-lt);font-size:12px;font-weight:500;margin-top:auto;}
+
+  /* NAV */
+  .bnav{
+    background:var(--white);border-top:1px solid rgba(201,150,12,.1);
+    display:flex;padding:10px 0 16px;position:sticky;bottom:0;
+    box-shadow:0 -4px 18px var(--sh);
+  }
+  .ni{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;padding:4px 0;transition:transform .2s;text-decoration:none;}
+  .ni:active{transform:scale(.90);}
+  .nlbl{font-size:11px;font-weight:700;font-family:'Tajawal',sans-serif;}
+  .ni.act .nlbl{color:var(--gold);}
+  .ni:not(.act) .nlbl{color:#C0AE90;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="tick-out">
+    <div class="tick-in">
+      <div class="tdot"></div><span class="ttxt">مجد نت لخدمات الإنترنت</span>
+      <div class="tdot"></div><span class="ttxt">تصفح آمن وسريع</span>
+      <div class="tdot"></div><span class="ttxt">تصفح باقاتنا المتنوعة التي تناسب جميع الاحتياجات</span>
+      <div class="tdot"></div><span class="ttxt">مجد نت لخدمات الإنترنت</span>
+      <div class="tdot"></div><span class="ttxt">تصفح آمن وسريع</span>
+    </div>
+  </div>
+
+  <div class="hrow">
+    <div class="logo">
+      <div class="logo-badge">
+        <svg width="28" height="22" viewBox="0 0 28 22" fill="none">
+          <path d="M2 20V2L14 14L26 2V20" stroke="#1A0F00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="logo-en">MAGD NET</div>
+        <div class="logo-ar">مجد نت لخدمات الإنترنت</div>
+      </div>
+    </div>
+    <div class="date-blk">
+      <div class="d-day" id="dayN"></div>
+      <div class="d-num"  id="dayD"></div>
+      <div class="d-mon"  id="monN"></div>
+    </div>
+  </div>
+
+  <div class="greet">
+    <div class="greet-ic" id="gic"></div>
+    <span class="greet-tx" id="gtx">أهلاً بك في شبكتنا، تمنى لك تصفح سريع</span>
+  </div>
+</div>
+
+<!-- STATUS BAR -->
+<div class="sbar">
+  <span class="sb-time" id="clk"></span>
+  <div class="sb-st">
+    <div class="ldot"></div>
+    STATUS: ONLINE
+  </div>
+  <div class="sb-wf">
+    <svg width="16" height="13" viewBox="0 0 24 18" fill="none" stroke="var(--gold)" stroke-width="2.2" stroke-linecap="round">
+      <path d="M1 5C5.4 1.3 10.4 0 12 0s6.6 1.3 11 5"/>
+      <path d="M4.5 9C7.1 6.8 9.7 6 12 6s4.9.8 7.5 3"/>
+      <path d="M8 13c1.1-1.1 2.5-2 4-2s2.9.9 4 2"/>
+      <circle cx="12" cy="17" r="1.3" fill="var(--gold)" stroke="none"/>
+    </svg>
+    <span>الشبكة متصلة</span>
+  </div>
+</div>
+
+<!-- LOGIN CARD -->
+<div class="card">
+  <div class="chead">
+    <div class="ctitle">
+      <div class="tic">
+        <svg width="16" height="18" viewBox="0 0 16 18" fill="none">
+          <path d="M8 1L2 3.5V9C2 12.5 5 15.5 8 17C11 15.5 14 12.5 14 9V3.5L8 1Z" fill="white" fill-opacity=".92"/>
+          <path d="M5.5 9L7 10.5L10.5 7" stroke="var(--gold-d)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      تسجيل الدخول
+    </div>
+    <span class="csub">سجل بيانات حسابك للاتصال</span>
+  </div>
+
+  <form name="login" action="$(link-login-only)" method="post">
+    <input type="hidden" name="dst" value="$(link-orig)">
+    <input type="hidden" name="popup" value="true">
+
+    <!-- Username -->
+    <div class="fld">
+      <div class="fi">
+        <div class="fic">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+          </svg>
+        </div>
+        <input type="text" name="username" id="username" placeholder="رقم البطاقة" autocomplete="off">
+      </div>
+    </div>
+
+    <!-- Password -->
+    <div class="fld">
+      <div class="fi">
+        <button class="eyebtn" type="button" onclick="togglePass()" id="eyeBtn">
+          <svg id="eyeO" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <ellipse cx="12" cy="12" rx="10" ry="7"/><circle cx="12" cy="12" r="3"/>
+          </svg>
+          <svg id="eyeC" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none">
+            <path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94"/>
+            <path d="M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19"/>
+            <line x1="1" y1="1" x2="23" y2="23"/>
+          </svg>
+        </button>
+        <input type="password" name="password" id="password" placeholder="كلمة المرور" autocomplete="off">
+        <div class="fic">
+          <svg width="17" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round">
+            <rect x="3" y="11" width="18" height="11" rx="2"/>
+            <path d="M7 11V7a5 5 0 0110 0v4"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="brow">
+      <button class="bsave" type="button" onclick="saveCreds()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/>
+          <polyline points="17 21 17 13 7 13 7 21"/>
+          <polyline points="7 3 7 8 15 8"/>
+        </svg>
+        <span class="bsave-lbl" id="saveTxt">حفظ</span>
+      </button>
+      <button class="blogin" type="submit">
+        تسجيل الدخول
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4"/>
+          <polyline points="10 17 15 12 10 7"/>
+          <line x1="15" y1="12" x2="3" y2="12"/>
+        </svg>
+      </button>
+    </div>
+    <div class="errmsg" id="errMsg">خطأ في اسم المستخدم أو كلمة المرور</div>
+  </form>
+
+  <div class="secrow">
+    <svg width="13" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round">
+      <path d="M12 2L4 5v7c0 5.25 3.5 10.74 8 12 4.5-1.26 8-6.75 8-12V5L12 2z"/>
+    </svg>
+    إتصالك مؤمن ومحمي
+  </div>
+</div>
+
+<!-- SUPPORT CARD -->
+<div class="sup-card">
+  <div class="suphead">
+    <div>
+      <div class="suptitle">الدعم الفني المباشر</div>
+      <div class="supbody">نحن هنا لمساعدتك على مدار الساعة، تواصل معنا لأي استفسار.</div>
+    </div>
+    <div class="supic">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round">
+        <path d="M3 18v-6a9 9 0 0118 0v6"/>
+        <path d="M21 19a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3a2 2 0 012-2h3v5z"/>
+        <path d="M3 19a2 2 0 002 2h1a2 2 0 002-2v-3a2 2 0 00-2-2H3v5z"/>
+      </svg>
+    </div>
+  </div>
+  <div class="prow">
+    <div class="pnum">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round">
+        <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.22 1.18 2 2 0 012.18 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/>
+      </svg>
+      0597675731
+    </div>
+    <a href="tel:0597675731" class="bcall">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round">
+        <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.22 1.18 2 2 0 012.18 0h3a2 2 0 012 1.72c.18.96.47 1.9.84 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.37 1.85.66 2.81.84A2 2 0 0122 16.92z"/>
+      </svg>
+      إتصال
+    </a>
+  </div>
+</div>
+
+<div class="foot">مجد نت لخدمات الإنترنت &nbsp;MAGD NET</div>
+
+<!-- BOTTOM NAV -->
+<div class="bnav">
+  <a class="ni act" href="login.html">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="var(--gold)" stroke="none">
+      <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+    </svg>
+    <span class="nlbl">الرئيسية</span>
+  </a>
+  <a class="ni" href="packages.html">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C0AE90" stroke-width="1.8" stroke-linecap="round">
+      <rect x="2" y="3" width="20" height="4" rx="1"/>
+      <rect x="2" y="9" width="20" height="4" rx="1"/>
+      <rect x="2" y="15" width="20" height="4" rx="1"/>
+    </svg>
+    <span class="nlbl">الباقات</span>
+  </a>
+  <a class="ni" href="locations.html">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C0AE90" stroke-width="1.8" stroke-linecap="round">
+      <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+    </svg>
+    <span class="nlbl">الموزعون</span>
+  </a>
+</div>
+
+</div><!-- /wrap -->
+<script>
+// Clock
+function tick(){const n=new Date();let h=n.getHours(),m=n.getMinutes();const ap=h>=12?'PM':'AM';h=h%12||12;document.getElementById('clk').textContent=h+':'+String(m).padStart(2,'0')+' '+ap;}
+setInterval(tick,1000);tick();
+// Date
+const DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const MONS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const N=new Date();
+document.getElementById('dayN').textContent=DAYS[N.getDay()];
+document.getElementById('dayD').textContent=N.getDate();
+document.getElementById('monN').textContent=MONS[N.getMonth()]+' '+N.getFullYear();
+// Greeting icons
+const hr=N.getHours();
+const SUN=`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gold-l)" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="4.22" y1="4.22" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.78" y2="19.78"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><line x1="4.22" y1="19.78" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.78" y2="4.22"/></svg>`;
+const CLD=`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gold-l)" stroke-width="2" stroke-linecap="round"><path d="M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10z"/></svg>`;
+const MON=`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gold-l)" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>`;
+const STR=`<svg width="14" height="14" viewBox="0 0 24 24" fill="var(--gold-l)" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+let ic,tx;
+if(hr>=5&&hr<12){ic=SUN;tx='صباح الخير | أهلاً بك في شبكتنا، تمنى لك تصفح سريع';}
+else if(hr>=12&&hr<17){ic=CLD;tx='مساء الخير | أهلاً بك في شبكتنا، تمنى لك تصفح سريع';}
+else if(hr>=17&&hr<21){ic=MON;tx='مساء النور | أهلاً بك في شبكتنا، تمنى لك تصفح سريع';}
+else{ic=STR;tx='مرحباً | أهلاً بك في شبكتنا، تمنى لك تصفح سريع';}
+document.getElementById('gic').innerHTML=ic;
+document.getElementById('gtx').textContent=tx;
+// Toggle pass
+function togglePass(){const p=document.getElementById('password');const o=document.getElementById('eyeO');const c=document.getElementById('eyeC');if(p.type==='password'){p.type='text';o.style.display='none';c.style.display='block';}else{p.type='password';o.style.display='block';c.style.display='none';}}
+// Save
+function saveCreds(){const u=document.getElementById('username').value;const p=document.getElementById('password').value;if(u){localStorage.setItem('mu',u);localStorage.setItem('mp',p);document.getElementById('saveTxt').textContent='تم ✓';setTimeout(()=>document.getElementById('saveTxt').textContent='حفظ',2500);}}
+// Load saved
+window.addEventListener('load',()=>{const u=localStorage.getItem('mu');const p=localStorage.getItem('mp');if(u){document.getElementById('username').value=u;document.getElementById('saveTxt').textContent='تم ✓';}if(p)document.getElementById('password').value=p;if(window.location.search.includes('error'))document.getElementById('errMsg').style.display='block';});
+</script>
+</body>
+</html>

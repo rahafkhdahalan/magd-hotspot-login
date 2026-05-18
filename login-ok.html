@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magd Net - تم الاتصال</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{--gold:#C9960C;--gold-l:#E8B84B;--gold-d:#8B6914;--gold-s:#F5D876;--cream:#FDF6E3;--text-dk:#2C1F05;--text-lt:#A07830;--white:#FFF;--sh:rgba(139,105,20,0.15);--green:#22C55E;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Tajawal',sans-serif;background:var(--cream);min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+  body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M28 0L56 28L28 56L0 28Z' fill='none' stroke='%23C9960C' stroke-opacity='.055' stroke-width='1'/%3E%3C/svg%3E");}
+  .wrap{width:100%;max-width:430px;min-height:100vh;display:flex;flex-direction:column;position:relative;z-index:1;}
+
+  /* Top bar */
+  .tbar{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;background:rgba(253,246,227,.95);border-bottom:1px solid rgba(201,150,12,.1);}
+  .tbar-l{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--gold);}
+  .obadge{background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.3);border-radius:20px;padding:4px 12px;display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:#16A34A;}
+  .odot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:lp 2s infinite;}
+  @keyframes lp{0%,100%{box-shadow:0 0 0 3px rgba(34,197,94,.18);}50%{box-shadow:0 0 0 6px rgba(34,197,94,.08);}}
+
+  /* Success area */
+  .succ-area{display:flex;flex-direction:column;align-items:center;padding:40px 20px 24px;}
+  .rings{position:relative;width:130px;height:130px;display:flex;align-items:center;justify-content:center;margin-bottom:24px;}
+  .ring{position:absolute;border-radius:50%;border:1px solid rgba(201,150,12,.14);}
+  .r1{width:130px;height:130px;}.r2{width:100px;height:100px;}.r3{width:74px;height:74px;background:rgba(201,150,12,.05);}
+  .chk{
+    width:58px;height:58px;border-radius:50%;
+    background:linear-gradient(135deg,var(--gold-d),var(--gold),var(--gold-l));
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 6px 24px rgba(201,150,12,.4);position:relative;z-index:1;
+    animation:popIn .5s cubic-bezier(.175,.885,.32,1.275);
+  }
+  @keyframes popIn{0%{transform:scale(0);opacity:0;}80%{transform:scale(1.1);}100%{transform:scale(1);opacity:1;}}
+
+  .stitle{font-size:26px;font-weight:900;color:var(--text-dk);margin-bottom:6px;}
+  .ssub{font-size:14px;color:var(--text-lt);font-weight:500;}
+
+  .prog-w{width:100%;max-width:340px;height:5px;background:rgba(201,150,12,.12);border-radius:3px;margin:20px 0 0;overflow:hidden;}
+  .prog-b{height:100%;width:0%;background:linear-gradient(90deg,var(--gold-d),var(--gold),var(--gold-l));border-radius:3px;animation:fill 1.5s ease forwards .3s;}
+  @keyframes fill{to{width:100%;}}
+
+  /* Stats card */
+  .card{background:var(--white);margin:16px 16px 0;border-radius:18px;padding:18px 20px;box-shadow:0 4px 20px var(--sh);border:1px solid rgba(201,150,12,.09);animation:sup .5s ease;}
+  @keyframes sup{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+  .srow{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(201,150,12,.08);}
+  .srow:last-child{border-bottom:none;padding-bottom:0;}
+  .slbl{font-size:13px;color:var(--text-lt);font-weight:500;display:flex;align-items:center;gap:7px;}
+  .sval{font-size:14px;font-weight:800;color:var(--text-dk);direction:ltr;}
+
+  /* Tip card */
+  .tip{background:var(--white);margin:12px 16px 0;border-radius:18px;padding:16px 18px;display:flex;gap:14px;box-shadow:0 4px 20px var(--sh);border:1px solid rgba(201,150,12,.09);animation:sup .6s ease;}
+  .tip-ic{width:44px;height:44px;flex-shrink:0;background:linear-gradient(135deg,var(--gold),var(--gold-l));border-radius:12px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(201,150,12,.25);}
+  .tip-t{font-size:14px;font-weight:800;color:var(--text-dk);margin-bottom:5px;}
+  .tip-b{font-size:12px;color:var(--text-lt);line-height:1.7;}
+
+  /* Button */
+  .bbrowse{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    margin:16px 16px 0;padding:16px;border-radius:16px;border:none;
+    background:linear-gradient(135deg,var(--gold-d),var(--gold),var(--gold-l));
+    color:white;font-family:'Tajawal',sans-serif;font-size:17px;font-weight:800;
+    cursor:pointer;text-decoration:none;
+    box-shadow:0 4px 20px rgba(201,150,12,.35);transition:transform .2s;position:relative;overflow:hidden;
+  }
+  .bbrowse::before{content:'';position:absolute;top:0;left:-100%;width:55%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent);animation:sh 2.5s infinite;}
+  @keyframes sh{0%{left:-100%;}50%{left:150%;}100%{left:150%;}}
+  .bbrowse:active{transform:scale(.98);}
+  .foot{text-align:center;padding:14px;color:var(--text-lt);font-size:12px;margin-top:auto;}
+
+  /* NAV */
+  .bnav{
+    background:var(--white);border-top:1px solid rgba(201,150,12,.1);
+    display:flex;padding:10px 0 16px;position:sticky;bottom:0;
+    box-shadow:0 -4px 18px var(--sh);
+  }
+  .ni{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;padding:4px 0;transition:transform .2s;text-decoration:none;}
+  .ni:active{transform:scale(.90);}
+  .nlbl{font-size:11px;font-weight:700;font-family:'Tajawal',sans-serif;}
+  .ni.act .nlbl{color:var(--gold);}
+  .ni:not(.act) .nlbl{color:#C0AE90;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="tbar">
+  <div class="tbar-l">
+    <svg width="16" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round">
+      <path d="M12 2L4 5v7c0 5.25 3.5 10.74 8 12 4.5-1.26 8-6.75 8-12V5L12 2z"/>
+    </svg>
+    تأمين الإتصال
+  </div>
+  <div class="obadge"><div class="odot"></div>الشبكة متصلة</div>
+</div>
+
+<div class="succ-area">
+  <div class="rings">
+    <div class="ring r1"></div>
+    <div class="ring r2"></div>
+    <div class="ring r3"></div>
+    <div class="chk">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"/>
+      </svg>
+    </div>
+  </div>
+  <div class="stitle">تم الإتصال بنجاح!</div>
+  <div class="ssub">تم الإتصال، مرحباً بك <strong>$(username)</strong></div>
+  <div class="prog-w"><div class="prog-b"></div></div>
+</div>
+
+<!-- Stats -->
+<div class="card">
+  <div class="srow">
+    <div class="slbl">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      اسم المستخدم
+    </div>
+    <div class="sval">$(username)</div>
+  </div>
+  <div class="srow">
+    <div class="slbl">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      الوقت المتبقي
+    </div>
+    <div class="sval">$(session-time-left)</div>
+  </div>
+  <div class="srow">
+    <div class="slbl">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"><polyline points="8 17 12 21 16 17"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.88 18.09A5 5 0 0018 9h-1.26A8 8 0 103 16.29"/></svg>
+      تحميل
+    </div>
+    <div class="sval">$(rx-bytes)</div>
+  </div>
+  <div class="srow">
+    <div class="slbl">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"><polyline points="16 7 12 3 8 7"/><line x1="12" y1="3" x2="12" y2="12"/><path d="M20.88 18.09A5 5 0 0018 9h-1.26A8 8 0 103 16.29"/></svg>
+      رفع
+    </div>
+    <div class="sval">$(tx-bytes)</div>
+  </div>
+</div>
+
+<!-- Tip -->
+<div class="tip">
+  <div class="tip-ic">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round">
+      <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+    </svg>
+  </div>
+  <div>
+    <div class="tip-t">نصيحة ذهبية</div>
+    <div class="tip-b">للحصول على أفضل جودة وأكثر إستقراراً في الألعاب والتصفح، يُفضل أن تكون قريباً قدر الإمكان من جهاز التوزيع (الراوتر) وبدون عوائق.</div>
+  </div>
+</div>
+
+<a href="$(link-orig)" class="bbrowse">
+  تخطي للإنترنت
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="9 18 15 12 9 6"/>
+  </svg>
+</a>
+
+<div class="foot">مجد نت لخدمات الإنترنت &nbsp;MAGD NET</div>
+
+<!-- NAV -->
+<div class="bnav">
+  <a class="ni" href="status.html">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C0AE90" stroke-width="1.8" stroke-linecap="round">
+      <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+    </svg>
+    <span class="nlbl">الرئيسية</span>
+  </a>
+  <a class="ni" href="packages.html">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C0AE90" stroke-width="1.8" stroke-linecap="round">
+      <rect x="2" y="3" width="20" height="4" rx="1"/><rect x="2" y="9" width="20" height="4" rx="1"/><rect x="2" y="15" width="20" height="4" rx="1"/>
+    </svg>
+    <span class="nlbl">الباقات</span>
+  </a>
+  <a class="ni" href="locations.html">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C0AE90" stroke-width="1.8" stroke-linecap="round">
+      <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+    </svg>
+    <span class="nlbl">الموزعون</span>
+  </a>
+</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magd Net - حالة الاتصال</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold:#C9960C; --gold-l:#E8B84B; --gold-d:#8B6914; --gold-s:#F5D876;
+    --cream:#FDF6E3; --text-dk:#2C1F05; --text-md:#6B4F1A; --text-lt:#A07830;
+    --white:#FFF; --sh:rgba(139,105,20,0.15); --green:#22C55E;
+    --dark:#1A0F00; --dark-l:#2D1E00;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:'Tajawal',sans-serif; background:var(--cream);
+    min-height:100vh; display:flex; flex-direction:column; align-items:center;
+  }
+  body::after{
+    content:''; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M28 0L56 28L28 56L0 28Z' fill='none' stroke='%23C9960C' stroke-opacity='.055' stroke-width='1'/%3E%3C/svg%3E");
+  }
+  .wrap{width:100%;max-width:430px;min-height:100vh;display:flex;flex-direction:column;position:relative;z-index:1;}
+
+  /* TOP BAR */
+  .tbar{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 18px; background:var(--cream);
+  }
+  .tbar-l{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--text-dk);}
+  .tbar-r{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--gold);}
+  .tdot-g{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(34,197,94,.18);animation:lp 2s infinite;}
+  @keyframes lp{0%,100%{box-shadow:0 0 0 3px rgba(34,197,94,.18);}50%{box-shadow:0 0 0 6px rgba(34,197,94,.08);}}
+
+  /* STATUS CARD */
+  .scard{
+    background:var(--white);margin:10px 14px 0;border-radius:20px;
+    padding:22px 18px 18px;box-shadow:0 4px 22px var(--sh);border:1px solid rgba(201,150,12,.09);
+    animation:sup .45s ease;
+  }
+  @keyframes sup{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+
+  .scard-t{font-size:17px;font-weight:800;color:var(--text-dk);text-align:center;margin-bottom:18px;}
+
+  .ring-box{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 6px;margin-bottom:6px;
+  }
+  .ring-side{text-align:center;}
+  .ring-ic{
+    width:40px;height:40px;border-radius:50%;background:rgba(201,150,12,.08);
+    display:flex;align-items:center;justify-content:center;margin:0 auto 6px;
+    border:1px solid rgba(201,150,12,.12);
+  }
+  .ring-lbl{font-size:12px;color:var(--text-lt);font-weight:500;}
+  .ring-val{font-size:14px;font-weight:800;color:var(--text-dk);margin-top:2px;}
+
+  .ring-wrap{
+    position:relative;width:160px;height:160px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .ring-svg{position:absolute;width:100%;height:100%;transform:rotate(-90deg);}
+  .ring-bg{fill:none;stroke:rgba(201,150,12,.12);stroke-width:7;}
+  .ring-bar{
+    fill:none;stroke:url(#grad1);stroke-width:7;stroke-linecap:round;
+    stroke-dasharray:377;stroke-dashoffset:94;
+    animation:ringDraw 1.2s ease-out forwards;
+  }
+  @keyframes ringDraw{from{stroke-dashoffset:377;}to{stroke-dashoffset:94;}}
+
+  .ring-c{position:absolute;text-align:center;z-index:2;}
+  .rc-time{font-size:20px;font-weight:900;color:var(--text-dk);line-height:1.2;}
+  .rc-lbl{font-size:11px;color:var(--text-lt);margin-bottom:5px;}
+  .rc-st{
+    display:inline-flex;align-items:center;gap:4px;
+    background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.25);
+    border-radius:20px;padding:3px 10px;font-size:11px;font-weight:700;color:#16A34A;
+  }
+  .rc-d{width:6px;height:6px;border-radius:50%;background:var(--green);}
+
+  /* INFO ROWS */
+  .info-card{
+    background:var(--white);margin:10px 14px 0;border-radius:18px;
+    padding:14px 16px;box-shadow:0 4px 20px var(--sh);border:1px solid rgba(201,150,12,.09);
+    animation:sup .5s ease .1s both;
+  }
+  .irow{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:10px 0;border-bottom:1px solid rgba(201,150,12,.08);
+  }
+  .irow:last-child{border-bottom:none;padding-bottom:0;}
+  .ilbl{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-lt);font-weight:500;}
+  .ival{font-size:14px;font-weight:800;color:var(--text-dk);direction:ltr;}
+
+  /* TIP */
+  .tip{
+    background:var(--white);margin:10px 14px 0;border-radius:18px;
+    padding:14px 16px;display:flex;gap:12px;
+    box-shadow:0 4px 20px var(--sh);border:1px solid rgba(201,150,12,.09);
+    animation:sup .55s ease .15s both;
+  }
+  .tip-ic{
+    width:40px;height:40px;flex-shrink:0;
+    background:linear-gradient(135deg,var(--gold),var(--gold-l));
+    border-radius:10px;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 3px 10px rgba(201,150,12,.25);
+  }
+  .tip-t{font-size:14px;font-weight:800;color:var(--text-dk);margin-bottom:3px;}
+  .tip-b{font-size:12px;color:var(--text-lt);line-height:1.7;}
+
+  /* LOGOUT */
+  .blogout{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    margin:14px 14px 0;padding:16px;border-radius:16px;border:none;
+    background:linear-gradient(135deg,var(--gold-d),var(--gold),var(--gold-l));
+    color:white;font-family:'Tajawal',sans-serif;font-size:17px;font-weight:800;
+    cursor:pointer;text-decoration:none;
+    box-shadow:0 4px 20px rgba(201,150,12,.35);transition:transform .2s;
+    position:relative;overflow:hidden;letter-spacing:.5px;
+  }
+  .blogout::before{
+    content:'';position:absolute;top:0;left:-100%;width:55%;height:100%;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent);
+    animation:sh 2.5s infinite;
+  }
+  @keyframes sh{0%{left:-100%;}50%{left:150%;}100%{left:150%;}}
+  .blogout:active{transform:scale(.98);}
+
+  .foot{text-align:center;padding:12px;color:var(--text-lt);font-size:12px;font-weight:500;margin-top:auto;}
+
+  /* NAV */
+  .bnav{
+    background:var(--white);border-top:1px solid rgba(201,150,12,.1);
+    display:flex;padding:10px 0 16px;position:sticky;bottom:0;
+    box-shadow:0 -4px 18px var(--sh);
+  }
+  .ni{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;padding:4px 0;transition:transform .2s;text-decoration:none;}
+  .ni:active{transform:scale(.90);}
+  .nlbl{font-size:11px;font-weight:700;font-family:'Tajawal',sans-serif;}
+  .ni.act .nlbl{color:var(--gold);}
+  .ni:not(.act) .nlbl{color:#C0AE90;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- TOP BAR -->
+<div class="tbar">
+  <div class="tbar-l">
+    <svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="var(--text-dk)" stroke-width="2.2" stroke-linecap="round">
+      <line x1="1" y1="1" x2="23" y2="1"/><line x1="1" y1="9" x2="23" y2="9"/><line x1="1" y1="17" x2="15" y2="17"/>
+    </svg>
+    لوحة التحكم
+  </div>
+  <div class="tbar-r">
+    <div class="tdot-g"></div>
+    الإنترنت متصل
+  </div>
+</div>
+
+<!-- STATUS CIRCLE -->
+<div class="scard">
+  <div class="scard-t">حالة الاتصال</div>
+  <div class="ring-box">
+    <div class="ring-side">
+      <div class="ring-ic">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linecap="round">
+          <polyline points="16 7 12 3 8 7"/><line x1="12" y1="3" x2="12" y2="12"/><path d="M20.88 18.09A5 5 0 0018 9h-1.26A8 8 0 103 16.29"/>
+        </svg>
+      </div>
+      <div class="ring-lbl">رفع</div>
+<div class="ring-val">$(bytes-in)</div>      
+    </div>
+
+    <div class="ring-wrap">
+      <svg class="ring-svg" viewBox="0 0 140 140">
+        <defs>
+          <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#8B6914;stop-opacity:1" />
+            <stop offset="50%" style="stop-color:#C9960C;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#E8B84B;stop-opacity:1" />
+          </linearGradient>
+        </defs>
+        <circle class="ring-bg" cx="70" cy="70" r="60"/>
+        <circle class="ring-bar" cx="70" cy="70" r="60"/>
+      </svg>
+      <div class="ring-c">
+        <div class="rc-time">$(session-time-left)</div>
+        <div class="rc-lbl">الوقت المتبقي</div>
+        <div class="rc-st"><div class="rc-d"></div>متصل الآن</div>
+      </div>
+    </div>
+
+    <div class="ring-side">
+      <div class="ring-ic">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linecap="round">
+          <polyline points="8 17 12 21 16 17"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.88 18.09A5 5 0 0018 9h-1.26A8 8 0 103 16.29"/>
+        </svg>
+      </div>
+      <div class="ring-lbl">تحميل</div>
+      <div class="ring-val">$(bytes-out)</div>
+    </div>
+  </div>
+</div>
+
+<!-- INFO -->
+<div class="info-card">
+  <div class="irow">
+    <div class="ilbl">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round">
+        <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+      </svg>
+      اسم المستخدم
+    </div>
+    <div class="ival">$(username)</div>
+  </div>
+  <div class="irow">
+    <div class="ilbl">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round">
+        <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/>
+      </svg>
+      عنوان IP
+    </div>
+    <div class="ival">$(ip)</div>
+  </div>
+  <div class="irow">
+    <div class="ilbl">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round">
+        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+      </svg>
+      عنوان MAC
+    </div>
+    <div class="ival">$(mac)</div>
+  </div>
+</div>
+
+<!-- TIP -->
+<div class="tip">
+  <div class="tip-ic">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round">
+      <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+    </svg>
+  </div>
+  <div>
+    <div class="tip-t">نصيحة لسرعة أفضل</div>
+    <div class="tip-b">للحفاظ على باقتك وسرعة الإنترنت، ننصحك بإيقاف التحديثات التلقائية للتطبيقات في جهازك.</div>
+  </div>
+</div>
+
+<!-- LOGOUT -->
+<a href="$(link-logout)" class="blogout">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/>
+    <polyline points="16 17 21 12 16 7"/>
+    <line x1="21" y1="12" x2="9" y2="12"/>
+  </svg>
+  تسجيل الخروج
+</a>
+
+<div class="foot">مجد نت لخدمات الإنترنت &nbsp;MAGD NET</div>
+
+<!-- NAV -->
+<div class="bnav">
+  <a class="ni" href="locations.html">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C0AE90" stroke-width="1.8" stroke-linecap="round">
+      <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+    </svg>
+    <span class="nlbl">المواقع</span>
+  </a>
+  <a class="ni" href="packages.html">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C0AE90" stroke-width="1.8" stroke-linecap="round">
+      <rect x="2" y="3" width="20" height="4" rx="1"/><rect x="2" y="9" width="20" height="4" rx="1"/><rect x="2" y="15" width="20" height="4" rx="1"/>
+    </svg>
+    <span class="nlbl">الباقات</span>
+  </a>
+  <a class="ni act" href="status.html">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="var(--gold)" stroke="none">
+      <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+    </svg>
+    <span class="nlbl">الرئيسية</span>
+  </a>
+</div>
+
+</div>
+</body>
+</html>

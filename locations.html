@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magd Net - مواقع الموزعين</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold:#C9960C; --gold-l:#E8B84B; --gold-d:#8B6914; --gold-s:#F5D876;
+    --cream:#FDF6E3; --text-dk:#2C1F05; --text-md:#6B4F1A; --text-lt:#A07830;
+    --white:#FFF; --sh:rgba(139,105,20,0.15); --green:#22C55E;
+    --dark:#1A0F00; --dark-l:#2D1E00;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:'Tajawal',sans-serif; background:var(--cream);
+    min-height:100vh; display:flex; flex-direction:column; align-items:center;
+  }
+  body::after{
+    content:''; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M28 0L56 28L28 56L0 28Z' fill='none' stroke='%23C9960C' stroke-opacity='.055' stroke-width='1'/%3E%3C/svg%3E");
+  }
+  .wrap{width:100%;max-width:430px;min-height:100vh;display:flex;flex-direction:column;position:relative;z-index:1;}
+
+  /* TOP BAR */
+  .tbar{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 18px; background:var(--cream);
+  }
+  .tbar-l{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--text-dk);}
+  .tbar-r{font-size:13px;font-weight:700;color:var(--gold);display:flex;align-items:center;gap:6px;}
+
+  /* Payment Card */
+  .pay-card{
+    background:var(--white); margin:10px 14px 0; border-radius:18px;
+    padding:18px 16px; box-shadow:0 4px 22px var(--sh); border:1px solid rgba(201,150,12,.09);
+    animation:sup .45s ease; text-align:center;
+  }
+  @keyframes sup{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+
+  .pay-title{font-size:16px;font-weight:800;color:var(--text-dk);margin-bottom:4px;}
+  .pay-sub{font-size:12px;color:var(--text-lt);margin-bottom:12px;line-height:1.6;}
+
+  .pay-dots{display:flex;align-items:center;justify-content:center;gap:5px;margin-bottom:12px;}
+  .pdot{width:6px;height:6px;border-radius:50%;background:rgba(201,150,12,.3);}
+  .pdot.act{background:var(--gold);}
+
+  .pay-apps{
+    display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:12px;
+  }
+  .pay-app{
+    width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 3px 10px rgba(0,0,0,.12);overflow:hidden;flex-shrink:0;
+  }
+
+  .pay-badges{
+    display:flex;align-items:center;justify-content:center;gap:12px;
+  }
+  .pbadge{
+    display:inline-flex;align-items:center;gap:4px;
+    font-size:11px;font-weight:700;color:var(--text-md);
+  }
+  .pb-ok{color:var(--green);}
+
+  /* Location Cards */
+  .loc-card{
+    background:var(--white); margin:8px 14px 0; border-radius:16px;
+    padding:12px 14px; box-shadow:0 3px 14px var(--sh); border:1px solid rgba(201,150,12,.09);
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    animation:sup .45s ease both; transition:transform .2s;
+    text-decoration:none; color:inherit;
+  }
+  .loc-card:active{transform:scale(.98);}
+
+  .loc-info{flex:1;min-width:0;}
+  .loc-head{
+    display:flex;align-items:center;gap:6px;margin-bottom:4px;flex-wrap:wrap;
+  }
+  .loc-tag{
+    display:inline-flex;align-items:center;
+    background:linear-gradient(135deg,var(--gold-d),var(--gold));
+    color:white; font-size:10px; font-weight:800; padding:3px 8px;
+    border-radius:6px; flex-shrink:0;
+  }
+  .loc-tag.green{background:linear-gradient(135deg,#166534,#22C55E);}
+  .loc-name{font-size:13px;font-weight:800;color:var(--text-dk);}
+  .loc-desc{
+    display:flex;align-items:center;gap:4px;
+    font-size:11px;color:var(--text-lt);font-weight:500;
+  }
+
+  .loc-pin{
+    width:38px;height:38px;border-radius:10px;
+    background:linear-gradient(135deg,var(--gold),var(--gold-l));
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 3px 8px rgba(201,150,12,.25);flex-shrink:0;
+  }
+
+  .foot{text-align:center;padding:12px;color:var(--text-lt);font-size:12px;font-weight:500;margin-top:auto;}
+
+  /* NAV */
+  .bnav{
+    background:var(--white);border-top:1px solid rgba(201,150,12,.1);
+    display:flex;padding:10px 0 16px;position:sticky;bottom:0;
+    box-shadow:0 -4px 18px var(--sh);
+  }
+  .ni{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;padding:4px 0;transition:transform .2s;text-decoration:none;}
+  .ni:active{transform:scale(.90);}
+  .nlbl{font-size:11px;font-weight:700;font-family:'Tajawal',sans-serif;}
+  .ni.act .nlbl{color:var(--gold);}
+  .ni:not(.act) .nlbl{color:#C0AE90;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- TOP BAR -->
+<div class="tbar">
+  <div class="tbar-l">
+    <svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="var(--text-dk)" stroke-width="2.2" stroke-linecap="round">
+      <line x1="1" y1="1" x2="23" y2="1"/><line x1="1" y1="9" x2="23" y2="9"/><line x1="1" y1="17" x2="15" y2="17"/>
+    </svg>
+    ابحث عن أقرب نقطة بيع معتمدة
+  </div>
+  <div class="tbar-r">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round">
+      <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+    </svg>
+    مواقع الموزعين
+  </div>
+</div>
+
+<!-- Payment Methods -->
+<div class="pay-card">
+  <div class="pay-title">متاح الدفع البنكي</div>
+  <div class="pay-sub">يمكنك الآن الدفع بسهولة وأمان<br>من خلال نقاط البيع أدناه</div>
+  <div class="pay-dots">
+    <div class="pdot"></div>
+    <div class="pdot act"></div>
+    <div class="pdot"></div>
+  </div>
+  <div class="pay-apps">
+    <div class="pay-app" style="background:#C8102E;">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="white"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10" stroke="#C8102E" stroke-width="1"/></svg>
+    </div>
+    <div class="pay-app" style="background:linear-gradient(135deg,#10B981,#059669);">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+    </div>
+    <div class="pay-app" style="background:linear-gradient(135deg,#7C3AED,#A855F7);">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+    </div>
+  </div>
+  <div class="pay-badges">
+    <div class="pbadge pb-ok">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      سريع وسهل
+    </div>
+    <div class="pbadge">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      آمن وموثوق
+    </div>
+  </div>
+</div>
+
+<!-- Locations -->
+<a class="loc-card" href="#" style="animation-delay:0s">
+  <div class="loc-info">
+    <div class="loc-head">
+      <span class="loc-tag">مخيم الكرامة</span>
+      <span class="loc-name">سوبر ماركت نديم ابوهداف</span>
+    </div>
+    <div class="loc-desc">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      نقطة بيع معتمدة
+    </div>
+  </div>
+  <div class="loc-pin">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="white" stroke="none"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+  </div>
+</a>
+
+<a class="loc-card" href="#" style="animation-delay:.08s">
+  <div class="loc-info">
+    <div class="loc-head">
+      <span class="loc-tag">مخيم الكرامة</span>
+      <span class="loc-name">نقطة شحن مازن عطية</span>
+    </div>
+    <div class="loc-desc">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      بجوار شاليه فارس
+    </div>
+  </div>
+  <div class="loc-pin">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="white" stroke="none"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+  </div>
+</a>
+
+<a class="loc-card" href="#" style="animation-delay:.16s">
+  <div class="loc-info">
+    <div class="loc-head">
+      <span class="loc-tag green">الجورة</span>
+      <span class="loc-name">احمد الغا (ابو محمود)</span>
+    </div>
+    <div class="loc-desc">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      نقطة بيع معتمدة
+    </div>
+  </div>
+  <div class="loc-pin">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="white" stroke="none"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+  </div>
+</a>
+
+<a class="loc-card" href="#" style="animation-delay:.24s">
+  <div class="loc-info">
+    <div class="loc-head">
+      <span class="loc-tag green">الجورة</span>
+      <span class="loc-name">جمال السميري</span>
+    </div>
+    <div class="loc-desc">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      مخيم الوفاء
+    </div>
+  </div>
+  <div class="loc-pin">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="white" stroke="none"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+  </div>
+</a>
+
+<div class="foot">مجد نت لخدمات الإنترنت &nbsp;MAGD NET</div>
+
+<!-- NAV -->
+<div class="bnav">
+  <a class="ni act" href="locations.html">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="var(--gold)" stroke="none">
+      <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+    </svg>
+    <span class="nlbl">المواقع</span>
+  </a>
+  <a class="ni" href="packages.html">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C0AE90" stroke-width="1.8" stroke-linecap="round">
+      <rect x="2" y="3" width="20" height="4" rx="1"/><rect x="2" y="9" width="20" height="4" rx="1"/><rect x="2" y="15" width="20" height="4" rx="1"/>
+    </svg>
+    <span class="nlbl">الباقات</span>
+  </a>
+  <a class="ni" href="status.html">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C0AE90" stroke-width="1.8" stroke-linecap="round">
+      <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+    </svg>
+    <span class="nlbl">الرئيسية</span>
+  </a>
+</div>
+
+</div>
+</body>
+</html>
